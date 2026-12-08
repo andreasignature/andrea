@@ -6,25 +6,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/klimed/img/favicon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=melodrama@300,400,500,600,700&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --plum:#5E3F5C; --violet:#876A84; --rose:#C27A93; --blush:#F3DCE2; --lav:#A59CBC;
   --slate:#5F7C9B; --petrol:#334C5F; --cream:#FBF6F1; --sand:#F4EAE2; --gold:#C39478;
   --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --serif:'Melodrama',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--petrol);font-family:var(--sans);font-size:18px;line-height:1.65;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--rose)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--plum);line-height:1.08;margin:0}
-h1{font-size:clamp(46px,6.4vw,84px);letter-spacing:-.5px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--plum);line-height:1.08;margin:0}
+h1{font-size:clamp(48px,6.6vw,90px);letter-spacing:-1px;line-height:1.02}
 h2{font-size:clamp(36px,4.4vw,56px)}
 h3{font-size:28px}
-h1 em,h2 em{font-style:italic;font-weight:500;color:var(--rose)}
+h1 em,h2 em{font-style:normal;font-weight:400;color:var(--rose)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--violet)}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
@@ -163,7 +165,7 @@ nav a:hover,nav a.on{color:var(--rose)}
 .days{list-style:none;margin:0;padding:0}
 .days li{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px dashed rgba(135,106,132,.3);font-size:17px}
 .days li b{font-weight:600}
-.days li .k{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--violet)}
+.days li .k{font-family:var(--serif);font-style:normal;font-size:21px;color:var(--violet)}
 .hnote{font-size:14px;color:#5B6E7D;margin:18px 0 0}
 .side{display:grid;gap:22px}
 .sc{border-radius:26px;overflow:hidden;background:#fff;text-decoration:none;color:var(--petrol);box-shadow:0 14px 40px rgba(51,76,95,.07);transition:.25s}
