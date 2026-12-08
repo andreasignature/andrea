@@ -21,15 +21,15 @@ a{color:#A2607F}a:hover{color:#844A66}
 <body>
 <div style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; color: #334C5F; background: #FFFFFF; width: 100%">
 
-<div style="background: #FBE4EB; color: #334C5F; border-bottom: 1px solid #F1C9D6">
-<div style="max-width: 1240px; margin: 0 auto; padding: 12px 32px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<span style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A2607F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>Důležité oznámení: [např. 24. 12. – 1. 1. ordinace uzavřena]</span>
-<button type="button" id="notice-btn" aria-expanded="true" style="font: inherit; font-size: 14px; font-weight: 700; color: #334C5F; background: transparent; border: 1px solid #E2B3C3; border-radius: 999px; padding: 8px 14px; cursor: pointer">Skrýt</button>
-</div>
-<div id="notice-text"><p style="margin: 0 0 6px 30px; font-size: 15px; line-height: 1.6; color: #4E6475">[Text oznámení – např. zástup v době dovolené zajišťuje MUDr. …, akutní případy řešte na pohotovosti v nemocnici …]</p></div>
+<div class="kl-ozn" data-until="2027-01-04" style="background: #9C5A78; color: #FFFFFF; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; text-align: center">
+<span style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #9C5A78; border-radius: 999px; padding: 5px 13px 5px 11px; font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase"><span class="kl-ozn-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #9C5A78; display: inline-block"></span>Upozornění</span>
+<span style="font-size: 17px; font-weight: 700; line-height: 1.4">Ambulance je uzavřena 30.&nbsp;12.&nbsp;2026&nbsp;–&nbsp;3.&nbsp;1.&nbsp;2027</span>
+<span style="font-size: 15px; line-height: 1.4; color: #F6E3EB">Od pondělí 4.&nbsp;1.&nbsp;2027 ordinujeme opět v&nbsp;běžném režimu.</span>
 </div>
 </div>
+<style>.kl-ozn-dot{animation:kl-ozn 1.8s ease-out infinite}@keyframes kl-ozn{0%{box-shadow:0 0 0 0 rgba(156,90,120,.55)}80%,100%{box-shadow:0 0 0 7px rgba(156,90,120,0)}}@media (prefers-reduced-motion: reduce){.kl-ozn-dot{animation:none}}</style>
+<script>(function(){var e=document.currentScript.previousElementSibling.previousElementSibling;var u=e.getAttribute('data-until');if(u&&new Date()>=new Date(u+'T00:00:00'))e.style.display='none';})();</script>
 
 <div data-sticky style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; box-shadow: 0 4px 18px rgba(51,76,95,0.10)">
 <div style="background: #876A84; color: #FFFFFF; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 16px">
@@ -136,8 +136,6 @@ document.querySelectorAll('[data-tabs]').forEach(function (group) {
 </script>
 <script>
 (function () {
-  var b = document.getElementById('notice-btn'), t = document.getElementById('notice-text');
-  b.addEventListener('click', function () { var open = t.style.display !== 'none'; t.style.display = open ? 'none' : ''; b.textContent = open ? 'Více' : 'Skrýt'; b.setAttribute('aria-expanded', open ? 'false' : 'true'); });
   document.getElementById('copy-btn').addEventListener('click', function () {
     try { navigator.clipboard.writeText('Plaňanská 573/1, 108 00 Praha 10'); } catch (e) {}
     document.getElementById('copied').hidden = false;
