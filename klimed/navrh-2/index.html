@@ -356,7 +356,7 @@ footer a:hover{color:#fff}
 
 <section class="ins" id="pojistovny">
   <p>Spolupracujeme s pojišťovnami</p>
-  <div class="marq"><ul id="mq"></ul></div>
+  <div data-marq class="marq"><ul id="mq"></ul></div>
 </section>
 
 <section class="hours" id="ordinacni-doba"><div class="wrap">
@@ -432,5 +432,6 @@ var body='Jméno: '+g('f-j')+'\nE-mail: '+g('f-m')+'\nTelefon: '+g('f-t')+'\nDů
 location.href='mailto:gynekologiekliment@gmail.com?subject='+encodeURIComponent('Objednání – '+g('f-d'))+'&body='+encodeURIComponent(body)};
 document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('nav').classList.remove('open')})});
 </script>
+<script src="/klimed/marq.js" defer></script>
 </body>
 </html>
