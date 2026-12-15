@@ -1,4 +1,91 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/onas.html",
+      "destination": "/#proc-my",
+      "permanent": true
+    },
+    {
+      "source": "/pojistovny.html",
+      "destination": "/sluzby#cenik",
+      "permanent": true
+    },
+    {
+      "source": "/nastym.html",
+      "destination": "/tym",
+      "permanent": true
+    },
+    {
+      "source": "/2Dultrazvuk.html",
+      "destination": "/sluzby#ultrazvuk",
+      "permanent": true
+    },
+    {
+      "source": "/1TRIMESTRSCREENING.html",
+      "destination": "/sluzby#screening",
+      "permanent": true
+    },
+    {
+      "source": "/pecevtehotenstvi.html",
+      "destination": "/sluzby#tehotenstvi",
+      "permanent": true
+    },
+    {
+      "source": "/preventivnigynekologie.html",
+      "destination": "/sluzby#prevence",
+      "permanent": true
+    },
+    {
+      "source": "/HORMONALNIANTIKONCEPCE.html",
+      "destination": "/sluzby#antikoncepce",
+      "permanent": true
+    },
+    {
+      "source": "/Lecbainkontinence.html",
+      "destination": "/sluzby#inkontinence",
+      "permanent": true
+    },
+    {
+      "source": "/ockovanicipku.html",
+      "destination": "/sluzby#hpv",
+      "permanent": true
+    },
+    {
+      "source": "/Operacnilebaprsu.html",
+      "destination": "/sluzby#prsy",
+      "permanent": true
+    },
+    {
+      "source": "/neplodnost.html",
+      "destination": "/sluzby#neplodnost",
+      "permanent": true
+    },
+    {
+      "source": "/myom.html",
+      "destination": "/sluzby#myomy",
+      "permanent": true
+    },
+    {
+      "source": "/aktuality.html",
+      "destination": "/ordinacni-doba",
+      "permanent": true
+    },
+    {
+      "source": "/fotogalerie.html",
+      "destination": "/#galerie",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt.html",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
