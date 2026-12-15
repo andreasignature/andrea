@@ -5,7 +5,7 @@
   var params = new URLSearchParams(location.search);
   if (!params.has('upravy')) return;
 
-  var PAGES = { '/klimed': 'Úvod', '/klimed/': 'Úvod', '/klimed/tym': 'Náš tým', '/klimed/ordinacni-doba': 'Ordinační doba', '/klimed/sluzby': 'Služby', '/klimed/cenik': 'Ceník' };
+  var PAGES = { '/': 'Úvod', '/klimed': 'Úvod', '/klimed/': 'Úvod', '/tym': 'Náš tým', '/ordinacni-doba': 'Ordinační doba', '/sluzby': 'Služby', '/cenik': 'Ceník', '/klimed/tym': 'Náš tým', '/klimed/ordinacni-doba': 'Ordinační doba', '/klimed/sluzby': 'Služby', '/klimed/cenik': 'Ceník' };
   var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '');
   var pageName = PAGES[path] || path;
   var KEY = 'klimed-upravy';
