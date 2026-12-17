@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /upravy.js
 
 Sitemap: https://www.klimed.cz/sitemap.xml

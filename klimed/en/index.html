@@ -237,7 +237,7 @@ document.querySelectorAll('[data-tabs]').forEach(function (group) {
 (function(){var t=[].slice.call(document.querySelectorAll('[data-gal]')),lb=document.getElementById('kl-lb'),im=document.getElementById('kl-lb-img'),i=0;
 function show(k){i=(k+t.length)%t.length;var g=t[i].querySelector('img');im.src=g.getAttribute('data-full');im.alt=g.alt;lb.style.display='flex';}
 function hide(){lb.style.display='none';}
-t.forEach(function(b,k){b.addEventListener('click',function(){if(new URLSearchParams(location.search).has('upravy'))return;show(k);});});
+t.forEach(function(b,k){b.addEventListener('click',function(){show(k);});});
 document.getElementById('kl-lb-x').onclick=hide;document.getElementById('kl-lb-p').onclick=function(){show(i-1)};document.getElementById('kl-lb-n').onclick=function(){show(i+1)};
 lb.addEventListener('click',function(e){if(e.target===lb)hide();});
 document.addEventListener('keydown',function(e){if(lb.style.display!=='flex')return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});})();
