@@ -132,23 +132,24 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 
 <style>
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px}
-.flow svg{display:block;width:100%;height:auto}
-.flow>div:first-child svg{border-radius:28px 0 0 28px}.flow>div:last-child svg{border-radius:0 28px 28px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px}.hd .stop{position:static;flex:none;background:var(--mist)}
+.flow canvas{display:block;width:100%;aspect-ratio:1}
+.flow>div:first-child canvas{border-radius:28px 0 0 28px}.flow>div:last-child canvas{border-radius:0 28px 28px 0}
 .flow h3{margin:22px 20px 6px 0}.flow p{color:var(--soft);padding-right:24px}
 .num{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;padding-top:36px;border-top:1px solid #103d4630}
 .num b{display:block;font-size:clamp(40px,5.4vw,68px);line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--teal);margin-bottom:10px;white-space:nowrap}
 .fine{font-size:15px;color:var(--soft);margin-top:24px}
-@media(max-width:760px){.flow{grid-template-columns:1fr;gap:26px}.flow>div{display:grid;grid-template-columns:112px 1fr;column-gap:20px;align-content:start}.flow svg{grid-row:span 2;border-radius:18px!important}.flow h3{margin:4px 0 6px}.flow p{padding:0}.num{grid-template-columns:1fr;gap:26px}}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:26px}.flow>div{display:grid;grid-template-columns:112px 1fr;column-gap:20px;align-content:start}.flow canvas{grid-row:span 2;border-radius:18px!important}.flow h3{margin:4px 0 6px}.flow p{padding:0}.num{grid-template-columns:1fr;gap:26px}}
 </style>
 <section class="s" id="jak"><div class="w">
-<h2>Čtyři kroky uvnitř kuchyňského filtru</h2>
+<div class="hd"><h2>Čtyři kroky uvnitř kuchyňského filtru</h2><button class="stop" id="fstop" type="button" aria-label="Zastavit proudění vody"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></div>
 <div class="flow">
-<div><svg viewBox="0 0 300 300" data-s="0" aria-hidden="true"></svg><h3>Předřazený filtr</h3><p>Zastaví písek, rez a větší usazeniny.</p></div>
-<div><svg viewBox="0 0 300 300" data-s="1" aria-hidden="true"></svg><h3>Jemná membrána</h3><p>Zachytí drobné částice včetně mikroplastů.</p></div>
-<div><svg viewBox="0 0 300 300" data-s="2" aria-hidden="true"></svg><h3>Aktivní uhlík</h3><p>Snižuje obsah chloru, pesticidů, zbytků léčiv a některých těžkých kovů. Zlepší chuť i vůni.</p></div>
-<div><svg viewBox="0 0 300 300" data-s="3" aria-hidden="true"></svg><h3>UV-C LED světlo</h3><p>Zneškodní bakterie, viry a cysty bez přidané chemie.</p></div></div>
+<div><canvas data-s="0" width="600" height="600" aria-hidden="true"></canvas><h3>Předřazený filtr</h3><p>Zastaví písek, rez a větší usazeniny.</p></div>
+<div><canvas data-s="1" width="600" height="600" aria-hidden="true"></canvas><h3>Jemná membrána</h3><p>Zachytí drobné částice včetně mikroplastů.</p></div>
+<div><canvas data-s="2" width="600" height="600" aria-hidden="true"></canvas><h3>Aktivní uhlík</h3><p>Snižuje obsah chloru, pesticidů, zbytků léčiv a některých těžkých kovů. Zlepší chuť i vůni.</p></div>
+<div><canvas data-s="3" width="600" height="600" aria-hidden="true"></canvas><h3>UV-C LED světlo</h3><p>Zneškodní bakterie, viry a cysty bez přidané chemie.</p></div></div>
 <div class="num"><div><b>5&nbsp;000&nbsp;l</b>vody vyčistí jedna vložka</div><div><b>1× ročně</b>se vložka obvykle mění</div><div><b>Ca + Mg</b>vápník a hořčík ve vodě zůstanou</div></div>
-<p class="fine">Údaje platí pro kuchyňský filtr. Skutečná životnost vložky záleží na kvalitě vody a spotřebě.</p>
+<p class="fine">Kresba je ilustrační, skutečné uspořádání filtru se liší. Údaje platí pro kuchyňský filtr, skutečná životnost vložky záleží na kvalitě vody a spotřebě.</p>
 </div></section>
 
 <style>
@@ -256,15 +257,42 @@ v.addEventListener('playing',()=>{v.classList.add('on');b.hidden=false});
 b.onclick=()=>{const run=v.paused;v.dataset.off=run?'':'1';run?v.play().catch(()=>{}):v.pause();b.setAttribute('aria-label',run?'Zastavit video':'Spustit video');p.setAttribute('d',run?'M3 2h3.5v12H3zM9.5 2H13v12H9.5z':'M4 2l10 6-10 6z')};
 seen.observe(v)})}
 let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-// voda se krok za krokem projasňuje: levá a pravá barva navazují mezi panely
-const C=['#b79a63','#a9bfa6','#8fc9c6','#a5dbd9','#cdf0f0'];
-document.querySelectorAll('[data-s]').forEach(s=>{const k=+s.dataset.s;let h=`<defs><linearGradient id="g${k}"><stop stop-color="${C[k]}"/><stop offset="1" stop-color="${C[k+1]}"/></linearGradient><radialGradient id="u"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b9a7ff" stop-opacity=".75"/><stop offset="1" stop-color="#8f7bff" stop-opacity="0"/></radialGradient></defs><rect width="301" height="300" fill="url(#g${k})"/>`;
-const dots=(n,a,b,m,c)=>{for(let i=0;i<n;i++)h+=`<circle cx="${(a+r()*(b-a)).toFixed(1)}" cy="${(12+r()*276).toFixed(1)}" r="${(m*(.5+r()*.7)).toFixed(1)}" fill="${c}"/>`};
-if(k===0){dots(34,6,130,8,'#6b4a22');dots(40,6,290,3,'#6b4a22');h+='<rect x="140" width="62" height="300" fill="#f4f1e8"/>';for(let i=0;i<46;i++){const y=r()*300;h+=`<path d="M140 ${y}q31 ${r()*60-30} 62 ${r()*40-20}" stroke="#c9c1ac" fill="none" stroke-width="2"/>`}dots(16,136,152,7,'#6b4a22')}
-if(k===1){dots(46,4,140,3,'#5b5a35');h+='<rect x="150" width="16" height="300" fill="#fff"/>';for(let y=6;y<300;y+=11)h+=`<path d="M150 ${y}h16" stroke="#103d46" stroke-opacity=".35" stroke-width="2"/>`;dots(26,143,151,3.4,'#5b5a35');dots(18,176,296,1.6,'#2f6d70')}
-if(k===2){dots(16,2,50,1.6,'#2f6d70');for(let i=0;i<150;i++){const x=70+r()*160,y=r()*300,a=9+r()*9;h+=`<path d="M${x-a} ${y}l${a*.7} ${-a}l${a} ${a*.3}l${a*.2} ${a}l${-a} ${a*.6}z" fill="${['#17282c','#22383d','#0e1c1f'][i%3]}"/>`}}
-if(k===3){h+='<circle cx="150" cy="150" r="150" fill="url(#u)"/><rect x="138" y="0" width="24" height="300" rx="0" fill="#103d46"/>';for(let y=40;y<300;y+=55)h+=`<circle cx="150" cy="${y}" r="7" fill="#e6deff"/>`}
-s.innerHTML=h});
+// voda protéká čtyřmi kroky filtru; společný svět je 1200×300, každé plátno ukazuje svou čtvrtinu
+const K=[...document.querySelectorAll('[data-s]')],FB=document.getElementById('fstop'),TAU=Math.PI*2;
+const TON=['#cbbd95','#bccfbb','#9bcfcc','#aadedb','#d6f4f3'];
+const vlakna=Array.from({length:50},()=>[r()*300,r()*60-30,r()*40-20]);
+const uhli=Array.from({length:150},(_,i)=>[670+r()*160,r()*300,9+r()*9,['#17282c','#22383d','#0e1c1f'][i%3]]);
+// druh: barva, velikost, kde ho filtr zachytí, jak dlouho tam zůstane
+const DR=[{n:38,c:'#86673b',a:4,b:8,x:[138,150],z:3},{n:44,c:'#66683f',a:2.2,b:4,x:[446,450],z:3},{n:62,c:'#2f6d70',a:1.3,b:2.3,x:[684,800],z:0},{n:22,c:'#7657b8',a:2,b:2.8,x:[975,1036],z:0}];
+const cast=[];
+const novy=(p,prvni)=>{const d=DR[p.d];p.r=d.a+r()*(d.b-d.a);p.cil=d.x[0]+r()*(d.x[1]-d.x[0]);p.y=14+r()*272;p.f=r()*TAU;p.v=52+r()*22;p.x=prvni?r()*p.cil:-10-r()*90;p.drzi=d.z?d.z*(.6+r()):0;p.o=1;return p};
+DR.forEach((d,i)=>{for(let k=0;k<d.n;k++)cast.push(novy({d:i},true))});
+const krok=dt=>{for(const p of cast){if(p.x<p.cil)p.x+=p.v*dt;else if(p.drzi>0)p.drzi-=dt;else if((p.o-=dt*1.5)<=0)novy(p)}};
+const kresli=t=>{for(const c of K){const k=+c.dataset.s,x0=k*300,g=c.getContext('2d'),m=c.width/300;
+g.setTransform(m,0,0,m,-x0*m,0);
+const b=g.createLinearGradient(x0,0,x0+300,0);b.addColorStop(0,TON[k]);b.addColorStop(1,TON[k+1]);g.fillStyle=b;g.fillRect(x0,0,301,300);
+for(let i=0;i<7;i++){const y=x=>i*48-8+Math.sin(x*.016-t*1.5+i*1.7)*11+Math.sin(x*.037-t*2.4+i)*4,h=13+i%3*6;
+g.beginPath();for(let x=x0-6;x<=x0+306;x+=6)g.lineTo(x,y(x));for(let x=x0+306;x>=x0-6;x-=6)g.lineTo(x,y(x+14)+h);g.fillStyle=i%2?'rgba(255,255,255,.2)':'rgba(255,255,255,.12)';g.fill()}
+g.lineCap='round';g.lineWidth=1.6;g.strokeStyle='rgba(255,255,255,.75)';
+for(let i=0;i<13;i++){const y=14+i*22.5,s=70+i*37%40,L=26+i*13%34,P=190;
+for(let q=Math.floor((x0-t*s-60)/P);q<=(x0+300-t*s)/P+1;q++){const a=q*P+t*s+i*71%P;g.beginPath();for(let x=a;x<=a+L;x+=5)g.lineTo(x,y+Math.sin(x*.02-t*.9+i)*5);g.stroke()}}
+if(k===0){g.fillStyle='rgba(247,244,236,.86)';g.fillRect(140,0,62,300);g.strokeStyle='#c3baa3';g.lineWidth=2;for(const[y,p,q]of vlakna){g.beginPath();g.moveTo(140,y);g.quadraticCurveTo(171,y+p,202,y+q);g.stroke()}}
+if(k===1){g.fillStyle='rgba(255,255,255,.93)';g.fillRect(450,0,16,300);g.strokeStyle='rgba(16,61,70,.32)';g.lineWidth=2;for(let y=6;y<300;y+=11){g.beginPath();g.moveTo(450,y);g.lineTo(466,y);g.stroke()}}
+if(k===3){const s=.86+Math.sin(t*1.6)*.1,u=g.createRadialGradient(1050,150,0,1050,150,150);u.addColorStop(0,'#fff');u.addColorStop(.35,`rgba(185,167,255,${.75*s})`);u.addColorStop(1,'rgba(143,123,255,0)');g.fillStyle=u;g.fillRect(900,0,300,300)}
+for(const p of cast){if(p.x<x0-12||p.x>x0+312)continue;const y=p.y+Math.sin(p.x*.022+p.f)*7;g.globalAlpha=Math.max(0,p.o);g.fillStyle=DR[p.d].c;g.beginPath();
+if(p.d===3)g.ellipse(p.x,y,p.r*2.1,p.r,p.f+p.x*.02,0,TAU);else g.arc(p.x,y,p.r,0,TAU);g.fill()}
+g.globalAlpha=1;
+if(k===2)for(const[x,y,a,c]of uhli){g.fillStyle=c;g.beginPath();g.moveTo(x-a,y);g.lineTo(x-a*.3,y-a);g.lineTo(x+a*.7,y-a*.7);g.lineTo(x+a*.9,y+a*.3);g.lineTo(x-a*.1,y+a*.9);g.fill()}
+if(k===3){g.fillStyle='#103d46';g.fillRect(1038,0,24,300);for(let y=40;y<300;y+=55){g.fillStyle='#e6deff';g.beginPath();g.arc(1050,y,7,0,TAU);g.fill()}}
+}};
+for(let i=0;i<400;i++)krok(.05);
+let cas=4,pred=0,bezi=false,videt=false,vyp=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const smycka=n=>{if(!bezi)return;const d=Math.min(.05,(n-pred)/1000||0);pred=n;cas+=d;krok(d);kresli(cas);requestAnimationFrame(smycka)};
+const rid=()=>{const ma=videt&&!vyp;if(ma&&!bezi){bezi=true;pred=performance.now();requestAnimationFrame(smycka)}bezi=ma;
+FB.setAttribute('aria-label',vyp?'Spustit proudění vody':'Zastavit proudění vody');FB.querySelector('path').setAttribute('d',vyp?'M4 2l10 6-10 6z':'M3 2h3.5v12H3zM9.5 2H13v12H9.5z')};
+const roz=new ResizeObserver(()=>{for(const c of K){const w=Math.round(c.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&c.width!==w)c.width=c.height=w}kresli(cas)});roz.observe(K[0]);
+const vid=new IntersectionObserver(l=>{videt=l[l.length-1].isIntersecting;rid()});vid.observe(document.querySelector('.flow'));
+FB.onclick=()=>{vyp=!vyp;rid()};rid();
 document.getElementById('popt').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='Tohle je návrh webu, poptávka se zatím neodesílá.'};
 }
 </script>
