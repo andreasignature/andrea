@@ -16,6 +16,8 @@ h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
 h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
 h3{font-size:21px;line-height:1.25;font-weight:600}
 a{color:inherit}
+/* zvýraznění v nadpisech: kurzíva a tyrkysová z loga, nejvýš jedno místo v nadpisu */
+h2 em{color:var(--teal)}.trial h2 em,.proof h2 em,.con h2 em{color:var(--aqua)}
 .w{width:min(1240px,100% - 40px);margin-inline:auto}
 .s{padding-block:clamp(64px,8.5vw,120px)}
 .lead{font-size:19px;color:var(--soft);max-width:58ch}
@@ -74,7 +76,7 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 </style>
 <section class="trial">
 <img src="/filtrnapitnouvodu/img/divka.jpg" alt="Dívka pije vodu ze sklenice v prosvětlené kuchyni" loading="lazy">
-<div class="t"><h2>Nejdřív ochutnejte, pak se rozhodněte</h2>
+<div class="t"><h2>Nejdřív <em>ochutnejte</em>, pak se rozhodněte</h2>
 <p>Kuchyňský filtr vám na 3 dny zapůjčíme zcela zdarma. Poznáte rozdíl v&nbsp;chuti i&nbsp;to, jak se vám s&nbsp;filtrem žije.</p>
 <ul><li><b>Ozvete se</b>Domluvíme termín a řekneme si, jakou vodu doma máte.</li>
 <li><b>Tři dny filtr používáte</b>Na pití, čaj, kávu i vaření.</li>
@@ -125,7 +127,7 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 </style>
 <section class="s see"><div class="w g">
 <img src="/filtrnapitnouvodu/img/kohoutek-foto.jpg" alt="Ruka napouští sklenici vody z kuchyňského kohoutku" loading="lazy">
-<div><h2>Co ve vodě neuvidíte ani neochutnáte</h2>
+<div><h2>Co ve vodě <em>neuvidíte</em> ani neochutnáte</h2>
 <p class="lead">Voda z veřejného vodovodu splňuje hygienické normy. Cestou starým potrubím nebo ve studni se do ní ale mohou dostat látky, které nepoznáte podle barvy ani zápachu.</p>
 <ul><li>Pesticidy a herbicidy</li><li>Těžké kovy</li><li>Bakterie a viry</li><li>Zbytky léčiv</li><li>Chlor a jeho vedlejší produkty</li><li>Mikroplasty</li><li>PFAS látky</li><li>Rez, písek a usazeniny</li></ul></div>
 </div></section>
@@ -163,7 +165,7 @@ figcaption{padding-top:12px;font-size:16px}
 @media(max-width:900px){.proof .g{grid-template-columns:1fr 1fr}.proof .t{grid-column:1/-1;margin-bottom:12px}.proof img{height:52vw}}
 </style>
 <section class="s proof"><div class="w g">
-<div class="t"><h2>Takhle vypadá vložka po roce</h2><p>Skutečné fotky z výměny u zákazníka. Hnědá barva jsou nečistoty, které filtr z vody zachytil.</p></div>
+<div class="t"><h2>Takhle vypadá vložka <em>po&nbsp;roce</em></h2><p>Skutečné fotky z výměny u zákazníka. Hnědá barva jsou nečistoty, které filtr z vody zachytil.</p></div>
 <figure><img src="/filtrnapitnouvodu/img/vlozky.jpg" alt="Bílá nová vložka vedle hnědé vložky po roce používání" loading="lazy"><figcaption>Nová vložka a vložka po roce</figcaption></figure>
 <figure><img src="/filtrnapitnouvodu/img/voda-rok.jpg" alt="Zakalená oranžová voda vylitá z nádoby filtru" loading="lazy" style="object-position:50% 80%"><figcaption>Voda z nádoby filtru při výměně</figcaption></figure>
 </div></section>
@@ -177,7 +179,7 @@ figcaption{padding-top:12px;font-size:16px}
 @media(max-width:760px){.job .top,.job dl{grid-template-columns:1fr}.job .g{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-left:20px;gap:14px}.job figure{scroll-snap-align:start}}
 </style>
 <section class="s job" id="montaze"><div class="w">
-<div class="top"><h2>Přijedeme, namontujeme a&nbsp;staráme se dál</h2><p class="lead">Kohoutek na filtrovanou vodu se vejde i ke starší baterii nebo do rohu dřezu.</p></div>
+<div class="top"><h2>Přijedeme, namontujeme a&nbsp;<em>staráme se dál</em></h2><p class="lead">Kohoutek na filtrovanou vodu se vejde i ke starší baterii nebo do rohu dřezu.</p></div>
 <div class="g" tabindex="0" aria-label="Fotky z montáží">
 <figure><img src="/filtrnapitnouvodu/img/montaz2.jpg" alt="Samostatný kohoutek na filtrovanou vodu vedle nástěnné baterie" loading="lazy"><figcaption>Samostatný kohoutek u nástěnné baterie</figcaption></figure>
 <figure><img src="/filtrnapitnouvodu/img/montaz1.jpg" alt="Kohoutek na filtrovanou vodu u rohového dřezu" loading="lazy"><figcaption>Kohoutek u rohového dřezu</figcaption></figure>
@@ -254,7 +256,7 @@ footer img{width:150px;margin-right:auto}
 </style>
 <section class="con" id="kontakt">
 <div class="l"><b>Jiří Crown</b><a href="tel:+420776563780">776&nbsp;563&nbsp;780</a><a href="mailto:crownjirka@seznam.cz">crownjirka@seznam.cz</a></div>
-<form id="popt"><h2>Domluvte si zkoušku nebo se zeptejte</h2>
+<form id="popt"><h2>Domluvte si <em>zkoušku</em> nebo se zeptejte</h2>
 <label for="jm">Jméno<input id="jm" name="jmeno" autocomplete="name" required></label>
 <label for="tl">Telefon<input id="tl" name="telefon" type="tel" autocomplete="tel" required></label>
 <label for="zd">Odkud máte vodu<select id="zd" name="zdroj"><option>Z vodovodu</option><option>Ze studny</option><option>Nevím</option></select></label>
