@@ -50,7 +50,7 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 </style>
 <header><div class="w">
 <a href="#uvod" aria-label="Filtr na pitnou vodu, úvod"><img src="/filtrnapitnouvodu/img/logo.svg" alt="filtr na pitnou vodu" width="210" height="41"></a>
-<nav aria-label="Hlavní"><a href="#reseni">Řešení</a><a href="#jak">Jak to funguje</a><a href="#montaze">Montáže</a><a href="#cenik">Ceník</a><a href="#dotazy">Dotazy</a><a href="#kontakt">Kontakt</a></nav>
+<nav aria-label="Hlavní"><a href="#reseni">Řešení</a><a href="#jak">Jak to funguje</a><a href="#montaze">Montáže</a><a href="#cenik">Ceny</a><a href="#dotazy">Dotazy</a><a href="#kontakt">Kontakt</a></nav>
 <a class="tel" href="tel:+420776563780">776 563 780</a>
 </div></header>
 <main>
@@ -104,10 +104,10 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Trápí mě jen vodní kámen</button></div>
 <div class="pan" role="tabpanel" id="p0" aria-labelledby="t0"><img src="/filtrnapitnouvodu/img/schema-rad.jpg" alt="Řez domem: filtr a úprava proti vodnímu kameni na přívodu vody, v kuchyni filtr pod dřezem">
 <div><h3>Filtr na přívodu a&nbsp;ochrana před kamenem</h3><p>Zachytí jemné nečistoty a rez z potrubí dřív, než se dostanou do domu.</p>
-<ul><li><b>Mechanický filtr</b>Vložka obvykle vydrží 3 až 6 měsíců podle znečištění vody.</li><li><b>Náplň Siliphos</b>Brání usazování vodního kamene v rozvodech.</li><li><b>IPS KalyxX BlueLine</b>Omezuje tvorbu vodního kamene bez chemie.</li></ul></div></div>
+<ul><li><b>Mechanický filtr</b>Vložka obvykle vydrží 3 až 6 měsíců podle znečištění vody.</li><li><b>Náplň proti vodnímu kameni</b>Brání jeho usazování v rozvodech.</li><li><b>Nerezová úprava vody</b>Omezuje tvorbu vodního kamene bez chemie.</li></ul></div></div>
 <div class="pan" role="tabpanel" id="p1" aria-labelledby="t1" hidden><img src="/filtrnapitnouvodu/img/schema-studna.jpg" alt="Řez domem: trojitý filtr a úprava proti vodnímu kameni na přívodu ze studny, v kuchyni filtr pod dřezem">
 <div><h3>Třístupňová filtrace pro studniční vodu</h3><p>Každá studna je jiná. Vycházíme proto z rozboru vody, a když ho nemáte, pomůžeme vám ho zařídit.</p>
-<ul><li><b>Hrubý filtr</b>Zachytí písek, rez a další nečistoty.</li><li><b>Jemný filtr</b>Vodu dál dočistí.</li><li><b>Siliphos a IPS KalyxX BlueLine</b>Chrání rozvody a spotřebiče před kamenem.</li></ul></div></div>
+<ul><li><b>Hrubý filtr</b>Zachytí písek, rez a další nečistoty.</li><li><b>Jemný filtr</b>Vodu dál dočistí.</li><li><b>Ochrana proti vodnímu kameni</b>Chrání rozvody a spotřebiče v celém domě.</li></ul></div></div>
 <div class="pan" role="tabpanel" id="p2" aria-labelledby="t2" hidden><img src="/filtrnapitnouvodu/img/schema-kamen.jpg" alt="Řez domem: samostatná úprava proti vodnímu kameni na přívodu vody, v kuchyni filtr pod dřezem">
 <div><h3>Úprava tvrdé vody na přívodu do domu</h3><p>Nerezové zařízení na potrubí změní vodní kámen tak, že se méně usazuje a odtéká s vodou.</p>
 <ul><li><b>Pro celý dům či byt</b>Chrání kotel, bojler, pračku i myčku.</li><li><b>Minerály ve vodě zůstanou</b>Vápník a hořčík se z vody neodstraňují.</li></ul></div></div>
@@ -188,32 +188,33 @@ figcaption{padding-top:12px;font-size:16px}
 </div></section>
 
 <style>
-.price{background:var(--petrol);color:#fff}
-.price .lead{color:#cfe5e4;margin-top:18px}
-.price ul{margin-top:44px}
-.price li{list-style:none;display:grid;grid-template-columns:1fr 1.35fr auto;gap:12px clamp(28px,4.5vw,72px);align-items:start;padding:32px 0;border-top:1px solid #ffffff38}
-.price li:last-child{border-bottom:1px solid #ffffff38}
-.price h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.01em}
-.price li p{color:#cfe5e4;max-width:56ch}.price li p+p{margin-top:8px;color:#fff;font-weight:500}
-.price li b{font-size:clamp(36px,4vw,52px);font-weight:600;line-height:1;letter-spacing:-.03em;white-space:nowrap;min-width:4.6em;text-align:right}
-.price .end{display:grid;grid-template-columns:1fr auto;gap:28px 60px;align-items:center;margin-top:32px}
-.price .end p{color:#cfe5e4;max-width:72ch}
-.price :focus-visible{outline-color:var(--aqua)}
-@media(max-width:860px){.price li{grid-template-columns:1fr;padding:28px 0}.price li b{text-align:left;margin-top:6px}.price .end{grid-template-columns:1fr;justify-items:start}}
+.price{background:var(--mist)}
+.price .g{display:grid;grid-template-columns:1fr 1.45fr;gap:40px clamp(40px,7vw,110px);align-items:start}
+.price .lead{margin:20px 0 30px}
+.price ul{border-bottom:1px solid #103d4633}
+.price li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 32px;align-items:baseline;padding:26px 0;border-top:1px solid #103d4633}
+.price h3{font-size:24px;letter-spacing:-.01em}
+.price li p{color:var(--soft);max-width:44ch}
+.price li b{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--teal);white-space:nowrap;grid-row:span 2}
+.price li b span{font-size:17px;font-weight:500;letter-spacing:0;color:var(--soft)}
+.price .fine{max-width:62ch}
+@media(max-width:860px){.price .g{grid-template-columns:1fr}}
+@media(max-width:560px){.price li{grid-template-columns:1fr}.price li b{grid-row:auto;margin-top:8px}}
 </style>
-<section class="s price" id="cenik"><div class="w">
-<h2>Ceník včetně montáže</h2>
-<p class="lead">Konečné ceny standardního provedení s DPH. Je v nich filtr, montážní materiál i práce.</p>
-<ul>
-<li><h3>Sada pro vodu z&nbsp;vodovodu</h3><div><p>Mechanický filtr, náplň Siliphos a IPS KalyxX BlueLine na přívodu vody. Zachytí jemné nečistoty a chrání rozvody před kamenem.</p><p>Garantovaný servis 5&nbsp;let v ceně</p></div><b>16&nbsp;900&nbsp;Kč</b></li>
-<li><h3>Sada pro vodu ze&nbsp;studny</h3><div><p>Třístupňová filtrace s náplní Siliphos a IPS KalyxX BlueLine. Zachytí hrubé i jemné nečistoty a chrání rozvody před kamenem.</p><p>Garantovaný servis 5&nbsp;let v ceně</p></div><b>18&nbsp;900&nbsp;Kč</b></li>
-<li><h3>Kuchyňský filtr na pití</h3><div><p>Předřazený filtr, jemná membrána, aktivní uhlík a UV-C LED světlo. Se samostatným kohoutkem, nebo s přepínačem na stávající baterii.</p><p>Předem na 3&nbsp;dny zdarma na zkoušku</p></div><b>35&nbsp;130&nbsp;Kč</b></li>
+<section class="s price" id="cenik"><div class="w g">
+<div><h2>S&nbsp;jakou&nbsp;částkou počítat</h2>
+<p class="lead">Každá voda i&nbsp;domácnost je jiná, přesnou cenu proto připravíme na míru. Abyste měli představu předem, tady je, na kolik běžné řešení obvykle vyjde.</p>
+<a class="btn" href="#kontakt">Chci přesnou nabídku</a></div>
+<div><ul>
+<li><h3>Celý dům, voda z&nbsp;vodovodu</h3><b><span>kolem</span> 17&nbsp;000&nbsp;Kč</b><p>Filtr na přívodu a ochrana rozvodů před vodním kamenem</p></li>
+<li><h3>Celý dům, voda ze&nbsp;studny</h3><b><span>kolem</span> 19&nbsp;000&nbsp;Kč</b><p>Třístupňová filtrace a ochrana rozvodů před vodním kamenem</p></li>
+<li><h3>Pitná voda v&nbsp;kuchyni</h3><b><span>kolem</span> 35&nbsp;000&nbsp;Kč</b><p>Filtr do linky nebo na ni. Nejdřív si ho můžete na 3&nbsp;dny zdarma vyzkoušet.</p></li>
 </ul>
-<div class="end"><p>Sadu na přívodu můžete s&nbsp;kuchyňským filtrem zkombinovat. Zvýšený obsah železa, manganu nebo dusičnanů řešíme na míru podle rozboru, na dotaz naceníme i samotnou úpravu proti vodnímu kameni. Nabízíme možnost splátek.</p><a class="btn light" href="#kontakt">Chci nabídku</a></div>
+<p class="fine">Orientační ceny běžného provedení včetně montáže, materiálu a DPH. Konečná cena závisí na kvalitě vody, zvoleném řešení a náročnosti montáže. Nabízíme i možnost splátek.</p></div>
 </div></section>
 
 <style>
-.faq{background:var(--mist)}
+.faq{background:#fff}
 .faq .g{display:grid;grid-template-columns:1fr 1.7fr;gap:32px clamp(32px,6vw,100px)}
 details{border-top:1px solid #103d4633}details:last-child{border-bottom:1px solid #103d4633}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:600;font-size:20px;line-height:1.3}
@@ -224,7 +225,7 @@ details p{padding:0 40px 24px 0;color:var(--soft);max-width:62ch}
 @media(max-width:820px){.faq .g{grid-template-columns:1fr}}
 </style>
 <section class="s faq" id="dotazy"><div class="w g"><h2>Na co se ptáte nejčastěji</h2><div>
-<details open><summary>Kolik to bude stát?</summary><p>Sada na přívod vody stojí 16&nbsp;900&nbsp;Kč pro vodovod a 18&nbsp;900&nbsp;Kč pro studnu, kuchyňský filtr 35&nbsp;130&nbsp;Kč. Ceny jsou včetně montáže a DPH. U složitějšího znečištění připravíme nabídku podle rozboru. Nabízíme i možnost splátek.</p></details>
+<details open><summary>Kolik to bude stát?</summary><p>Záleží na kvalitě vody a zvoleném řešení. Filtrace pro celý dům obvykle vyjde na 17 až 19&nbsp;tisíc korun, filtr na pitnou vodu do kuchyně na zhruba 35&nbsp;tisíc, vždy včetně montáže. Přesnou částku vám řekneme v&nbsp;nabídce, ještě než se rozhodnete.</p></details>
 <details><summary>Nemám rozbor vody. Vadí to?</summary><p>Nevadí, pomůžeme vám ho zařídit. Důležitý je hlavně u vody ze studny.</p></details>
 <details><summary>Vejde se filtr do mojí kuchyně?</summary><p>Filtr může stát ve skříňce pod dřezem nebo na lince. Vodu točíte samostatným kohoutkem, nebo přepínačem na stávající baterii.</p></details>
 <details><summary>Přijdu filtrací o minerály?</summary><p>Ne. Kuchyňský filtr zachovává vápník i hořčík.</p></details>
