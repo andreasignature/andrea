@@ -59,8 +59,8 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 <p>Domácí filtry na pitnou vodu včetně montáže a&nbsp;servisu. Pro vodu z&nbsp;vodovodu i&nbsp;ze&nbsp;studny.</p>
 <div class="a"><a class="btn" href="#kontakt">Vyzkoušet 3 dny zdarma</a><a href="#reseni">Vybrat řešení</a></div>
 </div></div>
-<div class="vis"><video id="voda" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-<button class="stop" id="stop" type="button" aria-label="Zastavit pohyb vody" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></section>
+<div class="vis"><video id="voda" data-src="/filtrnapitnouvodu/img/voda-2.mp4" data-mobil="/filtrnapitnouvodu/img/voda-2m.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+<button class="stop" id="stop" type="button" aria-label="Zastavit video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></section>
 
 <style>
 .trial{background:var(--petrol);color:#fff;display:grid;grid-template-columns:1.05fr 1fr}
@@ -117,14 +117,14 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 <style>
 .see{background:var(--mist)}
 .see .g{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:center}
-.see img{border-radius:28px;width:100%;aspect-ratio:1/1.05;object-fit:cover}
+.clip{position:relative}.clip video{display:block;border-radius:28px;width:100%;aspect-ratio:1/1.05;object-fit:cover}
 .see .lead{margin:20px 0 28px}
 .see ul{columns:2;column-gap:32px}
 .see li{list-style:none;break-inside:avoid;padding:13px 0;border-top:1px solid #103d4630;font-weight:600;font-size:18px;line-height:1.35}
-@media(max-width:820px){.see .g{grid-template-columns:1fr}.see img{aspect-ratio:4/3}}
+@media(max-width:820px){.see .g{grid-template-columns:1fr}.clip video{aspect-ratio:4/3}}
 </style>
 <section class="s see"><div class="w g">
-<img src="/filtrnapitnouvodu/img/kohoutek.jpg" alt="Ruka napouští sklenici vody z kuchyňského kohoutku" loading="lazy">
+<div class="clip"><video id="kohoutek" poster="/filtrnapitnouvodu/img/kohoutek.jpg" data-src="/filtrnapitnouvodu/img/kohoutek.mp4" muted loop playsinline preload="none" role="img" aria-label="Ruka napouští sklenici vody z kuchyňského kohoutku" tabindex="-1"></video><button class="stop" type="button" aria-label="Zastavit video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></div>
 <div><h2>Co ve vodě neuvidíte ani neochutnáte</h2>
 <p class="lead">Voda z veřejného vodovodu splňuje hygienické normy. Cestou starým potrubím nebo ve studni se do ní ale mohou dostat látky, které nepoznáte podle barvy ani zápachu.</p>
 <ul><li>Pesticidy a herbicidy</li><li>Těžké kovy</li><li>Bakterie a viry</li><li>Zbytky léčiv</li><li>Chlor a jeho vedlejší produkty</li><li>Mikroplasty</li><li>PFAS látky</li><li>Rez, písek a usazeniny</li></ul></div>
@@ -245,12 +245,16 @@ footer img{width:150px;margin-right:auto}
 const T=[...document.querySelectorAll('[role=tab]')];
 const pick=i=>T.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById('p'+j).hidden=!on});
 T.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+T.length)%T.length;pick(n);T[n].focus()}}});
-// voda v úvodu: když video nejde přehrát nebo si návštěvník nepřeje pohyb, zůstane fotka
-const V=document.getElementById('voda'),S=document.getElementById('stop'),SP=S.querySelector('path');
+// videa: běží jen když jsou vidět; když nejdou přehrát nebo si návštěvník nepřeje pohyb, zůstane fotka
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-V.muted=true;V.src=matchMedia('(max-width:760px)').matches?'/filtrnapitnouvodu/img/voda-2m.mp4':'/filtrnapitnouvodu/img/voda-2.mp4';
-V.addEventListener('playing',()=>{V.classList.add('on');S.hidden=false});V.play().catch(()=>{});
-S.onclick=()=>{const run=V.paused;run?V.play().catch(()=>{}):V.pause();S.setAttribute('aria-label',run?'Zastavit pohyb vody':'Spustit pohyb vody');SP.setAttribute('d',run?'M3 2h3.5v12H3zM9.5 2H13v12H9.5z':'M4 2l10 6-10 6z')}}
+const small=matchMedia('(max-width:760px)').matches;
+const seen=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{
+if(on&&!v.dataset.off){if(!v.src)v.src=small&&v.dataset.mobil||v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.1});
+document.querySelectorAll('video[data-src]').forEach(v=>{
+const b=v.closest('.hero,.clip').querySelector('.stop'),p=b.querySelector('path');v.muted=true;
+v.addEventListener('playing',()=>{v.classList.add('on');b.hidden=false});
+b.onclick=()=>{const run=v.paused;v.dataset.off=run?'':'1';run?v.play().catch(()=>{}):v.pause();b.setAttribute('aria-label',run?'Zastavit video':'Spustit video');p.setAttribute('d',run?'M3 2h3.5v12H3zM9.5 2H13v12H9.5z':'M4 2l10 6-10 6z')};
+seen.observe(v)})}
 let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 // voda se krok za krokem projasňuje: levá a pravá barva navazují mezi panely
 const C=['#b79a63','#a9bfa6','#8fc9c6','#a5dbd9','#cdf0f0'];
