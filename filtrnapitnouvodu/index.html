@@ -50,6 +50,24 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacin
 .hero .a a:last-child{font-weight:600;padding:12px 0}
 @media(max-width:760px){.hero{display:block;min-height:0;background:linear-gradient(#e0f0ed,#8dc3bf)}.hero .t{padding:44px 0 0}.vis{position:static;height:92vw;max-height:520px;margin-top:-24px;background:url(/filtrnapitnouvodu/img/hero-m.jpg) center/cover;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}.vis video{object-position:center}}
 </style>
+<style>
+.akce{position:relative;overflow:hidden;background:#0b2d34;color:#fff}
+.akce .w{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;padding-block:13px;padding-inline:20px 56px}
+.akce b{display:inline-flex;align-items:center;gap:9px;background:var(--aqua);color:#0b2d34;font-weight:600;border-radius:99px;padding:6px 15px;white-space:nowrap;animation:puls 2.2s ease-in-out infinite}
+.akce b::before{content:"";width:8px;height:8px;border-radius:50%;background:#0b2d34}
+.akce p{font-size:17px;line-height:1.4}
+.akce a{color:#fff;font-weight:600;text-underline-offset:4px;white-space:nowrap}
+.akce button{position:absolute;right:8px;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:none;color:#cfe5e4;font:400 26px/1 inherit;font-size:26px;cursor:pointer}
+@keyframes puls{50%{box-shadow:0 0 0 9px #79c9c52e,0 0 26px #79c9c5a6;scale:1.045}}
+@media(max-width:700px){.akce .w{justify-content:flex-start}.akce p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.akce b{animation:none}}
+</style>
+<aside class="akce" id="akce" aria-label="Lednová akce" hidden><div class="w"><b>Lednová akce</b><p>Filtr teď pořídíte výhodněji. A&nbsp;když nás doporučíte, ušetříte ještě víc.</p><a href="#kontakt">Chci lednovou nabídku</a></div><button type="button" aria-label="Zavřít lednovou akci">×</button></aside>
+<script>(()=>{const a=document.getElementById('akce');
+/* akce se sama schová po 31. 1. 2027 */
+if(Date.now()<new Date('2027-02-01T00:00:00+01:00'))a.hidden=false;
+a.querySelector('button').onclick=()=>a.hidden=true;
+a.querySelector('a').addEventListener('click',()=>{const z=document.getElementById('zj')||document.querySelector('[name=zajem]');if(z)z.value='Lednová akce'})})()</script>
 <header><div class="w">
 <a href="#uvod" aria-label="Filtr na pitnou vodu, úvod"><img src="/filtrnapitnouvodu/img/logo.svg" alt="filtr na pitnou vodu" width="210" height="41"></a>
 <nav aria-label="Hlavní"><a href="#reseni">Řešení</a><a href="#jak">Jak to funguje</a><a href="#montaze">Montáže</a><a href="#cenik">Cena</a><a href="#dotazy">Dotazy</a><a href="#kontakt">Kontakt</a></nav>
@@ -313,7 +331,7 @@ footer img{width:150px;margin-right:auto}
 <label for="em">E-mail<input id="em" name="email" type="email" autocomplete="email" maxlength="120"></label>
 <label for="ob">Obec<input id="ob" name="obec" autocomplete="address-level2"></label>
 <label for="zd">Odkud máte vodu<select id="zd" name="zdroj"><option>Z vodovodu</option><option>Ze studny</option><option>Nevím</option></select></label>
-<label for="za">O co máte zájem<select id="za" name="zajem"><option>Filtr na 3 dny zdarma</option><option>Nabídka na míru</option><option>Rozbor vody</option><option>Servis a výměna vložek</option><option>Spolupráce</option></select></label>
+<label for="za">O co máte zájem<select id="za" name="zajem"><option>Filtr na 3 dny zdarma</option><option>Lednová akce</option><option>Nabídka na míru</option><option>Rozbor vody</option><option>Servis a výměna vložek</option><option>Spolupráce</option></select></label>
 <label class="f" for="zp">Zpráva<textarea id="zp" name="zprava" rows="3"></textarea></label>
 <label class="f" for="rz">Rozbor vody, pokud ho máte<input id="rz" name="rozbor" type="file" accept=".pdf,image/*"></label>
 <div class="f"><button class="btn light" type="submit">Odeslat poptávku</button><output id="ok" role="status"></output><small>Údaje použijeme jen k vyřízení vaší poptávky. <a href="/filtrnapitnouvodu/ochrana-udaju">Jak chráníme osobní údaje</a></small></div>
